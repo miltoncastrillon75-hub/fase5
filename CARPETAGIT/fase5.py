@@ -14,7 +14,7 @@ menu = [["pizza", "comida rapida", 25000 ],
 
 def calcular_precio_final(categoria, precio_base):
     categoria_objetivo = "comida italiana"
-    umbral_precio = 60000
+    umbral_precio = 25000
     descuento = 0.15
     
     if categoria == categoria_objetivo and precio_base > umbral_precio:
@@ -29,43 +29,55 @@ def calcular_precio_final(categoria, precio_base):
 total_compras = 0
 
 while True:
-    mostrar_menu = input("¿Desea ver el menú del restaurante? (si/no): ")
-    if mostrar_menu.lower() == "si":
-     print("-------------------------------------------------------")
-    
-    
-print("producto: ", nombre)
-print("categoria: ", categoria)
-print ("precio base: $", precio_base)
-print("precio final: $", precio_final)    
-     
-    
-
-for i in range(len(menu)):
-    print(i + 1, ".", menu[i][0],
+   print("\n Bienvenido a nuestro restaurante. Aquí está nuestro menú:")
+   
+   
+   for i in range(len(menu)):
+       print(i + 1, ".", menu[i][0],
           "-categoria: ", menu[i][1],
           "-precio: $", menu[i][2])
-    
-print("digitte t para terminar la compra")
-    
-opcion = int(input("Seleccione un producto por su numero: "))
+       
+   print("\nDigite t para terminar la compra")
+   opcion = input("\nSeleccione un producto por su numero: ")
+   if opcion.lower() == "t" :
+       break
+   
+   producto = menu[int(opcion)- 1]
+   nombre = producto[0]
+   categoria = producto[1]
+   precio_base = producto[2]  
+   
+   
+   precio_final, aplica_descuento = calcular_precio_final(categoria, precio_base)
+   total_compras += precio_final
+   
+   print("\n---------------producto seleccionado----------------")
+   print("producto:", nombre)
+   print("precio base: $", precio_base)
+   
+   if aplica_descuento:
+       print("aplica descuento: $", precio_base * 0.15) 
+       
+   else:
+       print("no aplica descuento")
+       
+       print("precio final: $", precio_final)
+       
+print(("\n------factura final-------"))
+print("total a pagar: $", total_compras)
+print("¡Gracias por su compra!")
+       
+             
 
-producto= menu[opcion - 1]
-nombre = producto[0]
-categoria = producto[1]
-precio_base = producto[2]
+       
+       
 
-precio_final, aplica_descuento = calcular_precio_final(categoria, precio_base)
+   
+   
+   
+   
 
-print("-------------------------------------------------------")
     
+
     
-print("producto: ", nombre)
-print("categoria: ", categoria)
-print ("precio base: $", precio_base)
-print("precio final: $", precio_final)
-print("-------------------------------------------------------")
-    
-print(f"{nombre} - {categoria} - Precio: {precio_final}")
-if aplica_descuento:
-    print("¡Felicidades! Has obtenido un descuento.")
+     
