@@ -42,6 +42,9 @@ while True:
    if opcion.lower() == "t" :
        break
    
+   if not opcion.isdigit() or int(opcion) < 1 or int(opcion) > len(menu):
+        print("Opción inválida. Por favor, seleccione un producto válido.")
+        continue
    producto = menu[int(opcion)- 1]
    nombre = producto[0]
    categoria = producto[1]
@@ -55,6 +58,7 @@ while True:
    print("producto:", nombre)
    print("precio base: $", precio_base)
    
+
    if aplica_descuento:
        print("aplica descuento: $", precio_base * 0.15) 
        
